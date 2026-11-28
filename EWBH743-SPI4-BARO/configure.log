@@ -1,0 +1,93 @@
+Setting top to                           : /workspace/scratch/ewbh743-spi4-review/source 
+Setting out to                           : /workspace/scratch/ewbh743-spi4-review/source/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /workspace/.venv-ardupilot/bin/python3 
+Checking for python version >= 3.10.0    : 3.12.14 
+Setting board to                         : EWBH743-SPI4-BARO 
+Using toolchain                          : arm-none-eabi 
+Checking for 'g++' (C++ compiler)        : /workspace/.ardupilot-toolchains/gcc-arm-none-eabi-10/bin/arm-none-eabi-g++ 
+Checking for 'gcc' (C compiler)          : /workspace/.ardupilot-toolchains/gcc-arm-none-eabi-10/bin/arm-none-eabi-gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+Checking for program 'arm-none-eabi-nm'  : /workspace/.ardupilot-toolchains/gcc-arm-none-eabi-10/bin/arm-none-eabi-nm 
+CXX Compiler                             : g++ 10.2.1 
+Checking for program 'make'              : /usr/bin/make 
+Checking for program 'arm-none-eabi-objcopy' : /workspace/.ardupilot-toolchains/gcc-arm-none-eabi-10/bin/arm-none-eabi-objcopy 
+Processing /workspace/scratch/ewbh743-spi4-review/source/libraries/AP_HAL_ChibiOS/hwdef/EWBH743-SPI4-BARO/hwdef.dat
+Adding environment USE_ALT_RAM_MAP 1
+Setup for MCU STM32H743xx
+USB mass storage unavailable (requires STM32F4/F7/H7, USB and microSD)
+No default parameter file found
+Writing hwdef setup in /workspace/scratch/ewbh743-spi4-review/source/build/EWBH743-SPI4-BARO/hwdef.h
+Using ALT_RAM_MAP
+MCU Flags: cortex-m7 ['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard']
+args=['AP_Baro_BMP388::probe', '0', '118']
+Writing DMA map
+No PWM output defined
+Setting up as normal
+Using ALT_RAM_MAP
+Generating ldscript.ld
+env set USE_ALT_RAM_MAP=1
+env set ENABLE_DFU_BOOT=0
+env set PROCESS_STACK=0x1C00
+env set MAIN_STACK=0x600
+env set IOMCU_FW=0
+env set IOMCU_FW_WITH_HEATER=0
+env set PERIPH_FW=0
+env set BOARD_FLASH_SIZE=2048
+env set EXT_FLASH_SIZE_MB=0
+env set INT_FLASH_PRIMARY=False
+env set CRASHDUMP_FATFS_SUPPORTED=False
+env set ENABLE_CRASHDUMP_FATFS=False
+env set ENABLE_CRASHDUMP_FLASH=True
+env set ENABLE_CRASHDUMP=True
+env set CPU_FLAGS=['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard', '-DARM_MATH_CM7', '-u_printf_float']
+env set CORTEX=cortex-m7
+env set CH_CFG_USE_HEAP=1
+env set WITH_LITTLEFS=1
+env set APJ_BOARD_ID=65534
+env set APJ_BOARD_TYPE=STM32H743xx
+env set USBID=0x1209/0x5741
+env set FLASH_RESERVE_START_KB=0
+env set EXT_FLASH_RESERVE_START_KB=0
+env set FLASH_TOTAL=1835008
+env set HAS_EXTERNAL_FLASH_SECTIONS=0
+env set ROMFS_FILES=[('hwdef.dat', '/workspace/scratch/ewbh743-spi4-review/source/build/EWBH743-SPI4-BARO/hw.dat')]
+env set CHIBIOS_BUILD_FLAGS=USE_FATFS=no CHIBIOS_STARTUP_MK=os/common/startup/ARMCMx/compilers/GCC/mk/startup_stm32h7xx.mk CHIBIOS_PLATFORM_MK=os/hal/ports/STM32/STM32H7xx/platform.mk MCU=cortex-m7 ENV_UDEFS=-DCHPRINTF_USE_FLOAT=1 USE_FATFS=no
+Enabling ChibiOS asserts                     : no 
+Disabling Watchdog                           : no 
+Enabling malloc guard                        : no 
+Enabling ChibiOS thread statistics           : no 
+Enabling -Werror                             : yes 
+Checking for intelhex module:                : OK 
+Enabled OpenDroneID                          : no 
+Enabled firmware ID checking                 : no 
+GPS Debug Logging                            : no 
+Checking for HAVE_CMATH_ISFINITE             : yes 
+Checking for HAVE_CMATH_ISINF                : yes 
+Checking for HAVE_CMATH_ISNAN                : yes 
+Checking for NEED_CMATH_ISFINITE_STD_NAMESPACE : yes 
+Checking for NEED_CMATH_ISINF_STD_NAMESPACE    : yes 
+Checking for NEED_CMATH_ISNAN_STD_NAMESPACE    : yes 
+Checking for header endian.h                   : not found 
+Checking for header byteswap.h                 : not found 
+Checking for HAVE_MEMRCHR                      : no 
+Configured VSCode Intellisense:                : no 
+Picolibc source build                          : 09ccb36b1b13 
+DC_DSDL compiler in                            : /workspace/scratch/ewbh743-spi4-review/source/modules/DroneCAN/dronecan_dsdlc 
+Source is git repository                       : yes 
+Update submodules                              : no 
+Checking for program 'git'                     : /usr/local/bin/git 
+Gtest                                          : STM32 boards currently don't support compiling gtest 
+Checking for program 'arm-none-eabi-size'      : /workspace/.ardupilot-toolchains/gcc-arm-none-eabi-10/bin/arm-none-eabi-size 
+Benchmarks                                     : disabled 
+Unit tests                                     : disabled 
+Scripting                                      : maybe 
+Scripting runtime checks                       : enabled 
+Debug build                                    : enabled 
+VS Code launch                                 : disabled 
+Coverage build                                 : disabled 
+Consistent build                               : disabled 
+Force 32-bit build                             : disabled 
+Checking for program 'rsync'                   : not found 
+'configure' finished successfully (0.578s)

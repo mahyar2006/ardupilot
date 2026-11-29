@@ -43,12 +43,12 @@ SPIDEV mpu6500 SPI4 DEVID1 MPU6500_CS MODE3 1*MHZ 4*MHZ
 IMU Invensense SPI:mpu6500 ROTATION_NONE
 # PA6 MPU6500_DRDY INPUT
 
-# I2C2 is shared with the onboard AT24C02.
-# External BMP388 wiring follows the bench table; verify identification at boot.
-PH4 I2C2_SCL I2C2
-PH5 I2C2_SDA I2C2
-I2C_ORDER I2C2
-# External BMP388: address selected by SDO tied to GND. Verify on hardware.
+# Bench-tested BMP388: ID 0x50 at address 0x76 on PB8/PB9.
+# PORT2 pin 11=SCL, pin 12=SDA. Keep other DCMI_D6/D7 connections absent.
+# Pull-ups supplement the module; verify rise times for hardware I2C.
+PB8 I2C1_SCL I2C1 PULLUP
+PB9 I2C1_SDA I2C1 PULLUP
+I2C_ORDER I2C1
 BARO BMP388 I2C:0:0x76
 # COMPASS <verified IC> I2C:0:<verified address> <external flag> <rotation>
 

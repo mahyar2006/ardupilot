@@ -1,0 +1,11 @@
+   text	   data	    bss	    dec	    hex	filename
+1512356	   2936	 841164	2356456	 23f4e8	/workspace/scratch/ewbh743-spi4-review/source/build/EWBH743-SPI4-BARO/bin/arducopter
+Binary bytes: 1515296
+Initial MSP: 0x24000600
+Reset vector: 0x08000d8d
+Last binary byte: 0x08171f1f
+Link region: 0x08000000..0x081bffff
+Excluded internal flash: 0x081c0000..0x081fffff
+Runtime stack/heap high-water usage unmeasured.
+
+See README for section-level RAM accounting; GNU size BSS includes heap and flash crash-log reservations.

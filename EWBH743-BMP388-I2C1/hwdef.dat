@@ -1,0 +1,62 @@
+# Offline bench build only. Temporary ID, no motor outputs.
+MCU STM32H7xx STM32H743xx
+OSCILLATOR_HZ 25000000
+FLASH_SIZE_KB 2048
+
+# Place early startup stacks in AXI SRAM before stm32_clock_init enables D2 SRAM.
+env USE_ALT_RAM_MAP 1
+# APJ_BOARD_ID: assign a unique EWB ID shared with hwdef-bl.dat.
+
+# Standalone bench image. Exclude both tail sectors from the link region.
+FLASH_RESERVE_START_KB 0
+FLASH_RESERVE_END_KB 256
+define HAL_STORAGE_SIZE 32768
+
+# Native USB FS. Verify USB device power, VBUS behavior, and enumeration.
+# Keep PB1 (LED2 and OTG power switch) out of this draft.
+PA11 OTG_FS_DM OTG1
+PA12 OTG_FS_DP OTG1
+PA13 JTMS-SWDIO SWD
+PA14 JTCK-SWCLK SWD
+# The onboard CP2104 bridge supplies the UART required by ChibiOS.
+# Confirm the TX/RX jumpers and bridge power on the fitted board.
+PA9 USART1_TX USART1
+PA10 USART1_RX USART1
+SERIAL_ORDER OTG1 USART1
+
+# Keep both active-low selects deasserted once ChibiOS initializes GPIO.
+# Confirm independent hardware bias before GPIO init, during reset and in ROM DFU.
+PE4 FLASH_CS CS HIGH PULLUP
+PA4 MPU6500_CS CS HIGH PULLUP
+
+# Offline MPU6500 bring-up. Verify flash deselection, MISO release, and SPI timing on hardware.
+PE2 SPI4_SCK SPI4
+PE5 SPI4_MISO SPI4
+PE6 SPI4_MOSI SPI4
+SPIDEV dataflash SPI4 DEVID2 FLASH_CS MODE0 1*MHZ 4*MHZ
+DATAFLASH littlefs:jedec_nor
+# Let LittleFS derive its GC threshold from the 64 KiB erase block.
+define AP_FILESYSTEM_LITTLEFS_COMPACT_THRESH 0
+define AP_FILESYSTEM_LITTLEFS_AUTOFORMAT_ENABLED 0
+SPIDEV mpu6500 SPI4 DEVID1 MPU6500_CS MODE3 1*MHZ 4*MHZ
+# ROTATION_NONE is provisional until the installed sensor orientation is measured.
+IMU Invensense SPI:mpu6500 ROTATION_NONE
+# PA6 MPU6500_DRDY INPUT
+
+# Bench-tested BMP388: ID 0x50 at address 0x76 on PB8/PB9.
+# PORT2 pin 11=SCL, pin 12=SDA. Keep other DCMI_D6/D7 connections absent.
+# Pull-ups supplement the module; verify rise times for hardware I2C.
+PB8 I2C1_SCL I2C1 PULLUP
+PB9 I2C1_SDA I2C1 PULLUP
+I2C_ORDER I2C1
+BARO BMP388 I2C:0:0x76
+# COMPASS <verified IC> I2C:0:<verified address> <external flag> <rotation>
+
+APJ_BOARD_ID 65534
+
+# Standalone application begins at the reset vector.
+define AP_BOOTLOADER_FLASHING_ENABLED 0
+
+# Manage the hardware-started IWDG before parameter storage initialization.
+# Uses the existing ArduPilot watchdog timeout and expected-delay handling.
+define HAL_EARLY_WATCHDOG_INIT 1

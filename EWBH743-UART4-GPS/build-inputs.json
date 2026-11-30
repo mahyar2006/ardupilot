@@ -1,0 +1,13 @@
+{
+  "source_commit": "ec711c249502775fa6aaa757cc7baf7f021330b9",
+  "module_commits": {
+    "ChibiOS": "9aebaf4a40442277d01bd9dd38c13713fc45ef41",
+    "mavlink": "6d0a097b11ae9efd977ce2aa0bff966c7c3cd0c4",
+    "littlefs": "34be692aafaaf4319a18e415b08aa4332697408b",
+    "waf": "35eadbb64e2052099a853b571e507c33032b392c",
+    "picolibc": "09ccb36b1b1395417a0ce72da1c57a3987e1f4f5",
+    "lwip": "a6bf350c679ed8ba042ad58bf81cc540d61bb605"
+  },
+  "configure": "./waf configure --board EWBH743-SPI4-BARO --debug --no-submodule-update",
+  "build": "./waf copter -j8"
+}

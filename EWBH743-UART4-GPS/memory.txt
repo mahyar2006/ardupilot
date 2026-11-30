@@ -1,0 +1,41 @@
+   text	   data	    bss	    dec	    hex	filename
+1512704	   2936	 840816	2356456	 23f4e8	/workspace/scratch/ewbh743-spi4-review/source/build/EWBH743-SPI4-BARO/bin/arducopter
+Binary bytes: 1515640
+Initial MSP: 0x24000600
+Reset vector: 0x08000d8d
+Last binary byte: 0x08172077
+Link region: 0x08000000..0x081bffff
+Excluded internal flash: 0x081c0000..0x081fffff
+Runtime stack/heap high-water usage unmeasured.
+
+/workspace/scratch/ewbh743-spi4-review/source/build/EWBH743-SPI4-BARO/bin/arducopter  :
+section               size        addr
+startup                736   134217728
+constructors            96   134218464
+.text              1511960   134218560
+.ARM.exidx               8   135730520
+.textalign               0   135730528
+.mstack               1536   603979776
+.pstack               7168   603981312
+.data                 2840   603988480
+.bss                108928   603991320
+.ram0_init               0   604100248
+.ram0                    0   604100248
+.heap               403816   604100248
+.crash_log          319368   135733368
+.ARM.attributes         50           0
+.comment               194           0
+.debug_info       30930791           0
+.debug_abbrev      1935601           0
+.debug_loc         2654565           0
+.debug_aranges      136312           0
+.debug_ranges       264000           0
+.debug_line        3188591           0
+.debug_str         2523435           0
+.debug_frame        420380           0
+.debug_macro        310212           0
+Total             44720587
+
+
+
+Runtime stack and heap usage not measured.

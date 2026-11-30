@@ -16,10 +16,19 @@ SERIAL2_OPTIONS should be 0 for standard non-inverted full-duplex UART.
 GPS auto-configuration scans baud rates and may configure the receiver faster.
 Do not change SERIAL1 to GPS or disable ARMING_CHECK.
 
+## Wiring correction
+
+The earlier physical connector pin advice 37/38 was incorrect.
+Magnified schematic wire endpoints confirm PH13=PORT2 pin39 and PH14=pin40.
+GPS TX must connect to pin40; GPS RX to pin39. Firmware GPIO selection was
+already PH13/PH14, so the existing binary needs no change for this correction.
+Disconnect power before moving wires. Verify reception on corrected wiring
+before trying another UART. The unchanged binary remains a bench-only image.
+
 ## Wiring and scope of verification
 
-GPS TX -> PH14/UART4_RX, PORT2 pin 38, AF8.
-GPS RX -> PH13/UART4_TX, PORT2 pin 37, AF8.
+GPS TX -> PH14/UART4_RX, PORT2 pin 40, AF8.
+GPS RX -> PH13/UART4_TX, PORT2 pin 39, AF8.
 GPS GND -> common ground (e.g. PORT1 pin 47).
 GPS module VCC -> verified regulated 5V supply. User reports 3.3V UART logic.
 Bare NEO-M8N chip power must not be confused with the module's 5V input.

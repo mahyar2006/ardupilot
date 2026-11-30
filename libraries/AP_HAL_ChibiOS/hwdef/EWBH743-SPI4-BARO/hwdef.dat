@@ -22,7 +22,7 @@ PA14 JTCK-SWCLK SWD
 # Confirm the TX/RX jumpers and bridge power on the fitted board.
 PA9 USART1_TX USART1
 PA10 USART1_RX USART1
-# GPS UART: PORT2 pin 37=PH13 TX, pin 38=PH14 RX (AF8).
+# GPS UART: PORT2 pin 39=PH13 TX, pin 40=PH14 RX (AF8).
 # Shared LCD_G2/G3 nets: keep the display disconnected during bench testing.
 # GPS TX connects to PH14; GPS RX connects to PH13. UART logic must be 3.3V.
 PH13 UART4_TX UART4

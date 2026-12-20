@@ -27,10 +27,16 @@ PA10 USART1_RX USART1
 # GPS TX connects to PH14; GPS RX connects to PH13. UART logic must be 3.3V.
 PH13 UART4_TX UART4
 PH14 UART4_RX UART4
-SERIAL_ORDER OTG1 USART1 UART4
-# Preserve SERIAL0/1 numbering; the added port is SERIAL2.
+ # ESP32 DevKit telemetry: PORT2 pin 23=PD6 RX, pin 26=PD5 TX (AF7).
+ # ESP32 TX connects to PD6. ESP32 RX connects to PD5. Use 3.3V UART levels.
+PD5 USART2_TX USART2
+PD6 USART2_RX USART2
+SERIAL_ORDER OTG1 USART1 UART4 USART2
+# Preserve SERIAL0/1/2 numbering; the added telemetry port is SERIAL3.
 define DEFAULT_SERIAL2_PROTOCOL SerialProtocol_GPS
 define DEFAULT_SERIAL2_BAUD 38
+define DEFAULT_SERIAL3_PROTOCOL SerialProtocol_MAVLink2
+define DEFAULT_SERIAL3_BAUD 57
 
 # Keep both active-low selects deasserted once ChibiOS initializes GPIO.
 # Confirm independent hardware bias before GPIO init, during reset and in ROM DFU.
